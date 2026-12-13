@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kundan Kumar — Full-Stack Developer</title>
-  <meta name="description" content="Kundan Kumar is a computer science student at Lovely Professional University. Explore HostelSwap, InternMatch and CodeDrop, and try the ideas behind the code.">
+  <meta name="description" content="Kundan Kumar is a computer science student at Lovely Professional University. Explore HostelSwap, InternMatch, PrepNexus and CodeDrop, and try the ideas behind the code.">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Kundan Kumar — Full-Stack Developer">
   <meta property="og:description" content="Explore my work with React, Node.js, graph algorithms and DevOps.">
@@ -14,6 +14,8 @@
   <link rel="preload" href="assets/fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="main.js" defer></script>
+  <link rel="stylesheet" href="motion.css">
+  <script src="motion.js" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -36,10 +38,12 @@
       <a href="#projects">Projects</a>
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
+      <a href="#certificates">Certificates</a>
     </nav>
     <a class="button dark talk" href="#contact"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Let’s talk</a>
     <button type="button" class="hamburger" aria-expanded="false" aria-controls="nav" aria-label="Open navigation"><span></span><span></span></button>
   </div>
+  <div class="progress" aria-hidden="true"></div>
 </header>
 <main>
   <section id="home" class="wrap hero" aria-labelledby="intro">
@@ -49,11 +53,12 @@
       <p class="role">Full-Stack Developer</p>
       <p class="lede">I’m a computer science student at LPU. I build web apps with React and Node.js, then deploy them with Docker.</p>
       <div class="actions">
-        <a href="#projects" class="button primary">View projects</a>
-        <a class="button outline" href="Kundan-Kumar-Resume.pdf" download="Kundan-Kumar-Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Resume</a>
+        <a href="#projects" class="button primary shimmer"><span class="spark" aria-hidden="true"><i></i></span>View projects</a>
+        <a class="button outline" href="Kundan-Kumar-Resume.pdf" download="Kundan_Kumar_CV_updated.pdf"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Resume</a>
         <div class="socials">
           <a href="https://github.com/kkundantech" target="_blank" rel="noopener noreferrer" aria-label="Kundan on GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
-          <a href="https://www.linkedin.com/in/kundan333/" target="_blank" rel="noopener noreferrer" aria-label="Kundan on LinkedIn"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg></a>
+          <a href="https://www.linkedin.com/in/kundan-chaubey/" target="_blank" rel="noopener noreferrer" aria-label="Kundan on LinkedIn"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg></a>
+          <a class="email-icon" href="mailto:mrkundankumar03@gmail.com" aria-label="Email Kundan" title="mrkundankumar03@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg></a>
         </div>
       </div>
     </div>
@@ -78,6 +83,12 @@
         <ul class="tags"><li>React</li><li>Express</li><li>MongoDB</li></ul>
       </article>
       <article class="project">
+        <div class="art prep"><img src="assets/prepnexus.webp" alt="" width="800" height="549"></div>
+        <h3><button type="button" data-project="prep" aria-haspopup="dialog" aria-label="Explore PrepNexus">PrepNexus <span class="more"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span></button></h3>
+        <p>Walks through algorithms one step at a time, with visual examples across 20+ topics.</p>
+        <ul class="tags"><li>React</li><li>Gemini</li><li>C++17</li></ul>
+      </article>
+      <article class="project">
         <div class="art code"><img src="assets/codedrop.webp" alt="" width="1024" height="445"></div>
         <h3><button type="button" data-project="code" aria-haspopup="dialog" aria-label="Explore CodeDrop">CodeDrop <span class="more"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span></button></h3>
         <p>Turns a code snippet into a shareable link and caches popular snippets for repeat visits.</p>
@@ -87,27 +98,103 @@
   </section>
   <section id="about" class="wrap section about" aria-labelledby="about-title">
     <div class="photo">
-      <img src="assets/kundan-kumar.jpeg" alt="Kundan Kumar" loading="lazy" width="832" height="1248">
+      <img src="assets/kundan-portrait.webp" alt="Kundan Kumar" loading="lazy" width="1136" height="1384">
       <svg class="sparkles" viewBox="0 0 84 92" aria-hidden="true"><path d="M37 2Q39 35 70 40 40 42 37 77 32 43 3 40 32 35 37 2Z" fill="white" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path fill="currentColor" d="M67 52q0 16 17 20-15 4-17 20-3-17-17-20 14-2 17-20Z"/></svg>
     </div>
     <div class="about-copy">
       <h2 id="about-title">About me</h2>
       <p>I’m Kundan Kumar, a B.Tech student in Computer Science and Engineering at Lovely Professional University in Punjab, India.</p>
-      <p>One of my favorite problems is one I see on campus. You want someone else’s hostel room, but they don’t want yours. What if a third student could make the swap work? In HostelSwap, I used graph algorithms to find those connections.</p>
-      <p>I’ve solved <a href="https://github.com/kkundantech/Leetcode-solution-Daily" target="_blank" rel="noopener noreferrer">450+ coding problems</a> across LeetCode, GeeksforGeeks, NeetCode and HackerRank. My favorite part is spotting where an algorithm fits in everyday life.</p>
+      <p>What if you want someone else’s hostel room, but they don’t want yours? I used graph algorithms in HostelSwap to find a third student who could make the exchange work.</p>
+      <p>I practice algorithms in C++ and build web apps with the MERN stack. I’m looking for a software engineering role where I can work on both the interface and the services behind it.</p>
+      <div class="milestones">
+        <a href="https://leetcode.com/u/kundanpandit/" target="_blank" rel="noopener noreferrer"><strong>450+</strong>DSA problems</a>
+        <a href="https://github.com/kkundantech" target="_blank" rel="noopener noreferrer"><strong>3+</strong>Apps deployed</a>
+        <a href="#certificates"><strong>6</strong>Certificates</a>
+      </div>
+    </div>
+    <div class="study">
+      <div>
+        <h3>Education</h3>
+        <div class="period">Aug 2023 – Present</div>
+        <h4>Lovely Professional University</h4>
+        <p>B.Tech in Computer Science and Engineering<br>Phagwara, Punjab · CGPA 7.13</p>
+        <details><summary>Earlier education</summary>
+          <p>+2 High School Kochas, Bihar</p>
+          <p>Intermediate · 2022 · 73.8%<br>Matriculation · 2020 · 65.4%</p>
+        </details>
+      </div>
+      <div>
+        <h3>Training</h3>
+        <div class="period">Jun – Jul 2025</div>
+        <h4>Data Structures &amp; Algorithms with C++</h4>
+        <p>At CipherSchools, I solved 100+ coding problems and built a visualizer to compare five sorting algorithms, including merge sort and quicksort.</p>
+        <a href="assets/certificates/cipher.webp" class="training-certificate" data-cert="cipher" aria-haspopup="dialog">View training certificate</a>
+      </div>
     </div>
   </section>
   <section id="skills" class="wrap section skill-section" aria-labelledby="skills-title">
-    <div><h2 id="skills-title">Skills &amp; tools</h2>
-      <p class="award"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="6.5"/><path d="M7.5 13.5 6 22l6-3 6 3-1.5-8.5M9.6 8.5l1.6 1.6 3-3.1"/></svg><a href="https://github.com/kkundantech/Portfolio-kundan/blob/main/public/oracle-devops-badge.jpeg" target="_blank" rel="noopener noreferrer">Oracle Cloud Infrastructure 2025<br><strong>DevOps Professional</strong></a></p>
+    <div>
+      <h2 id="skills-title">Skills &amp; tools</h2>
+      <div class="orbit">
+        <div id="globe" role="group" tabindex="0" aria-label="3D technology globe. Drag to rotate or use the arrow keys.">
+          <canvas aria-hidden="true"></canvas><div class="scene" aria-hidden="true"></div>
+        </div>
+        <div class="orbit-controls"><span>Drag to rotate</span><button class="rotation" type="button">Pause</button></div>
+      </div>
     </div>
     <dl class="skills">
-      <div><dt>Languages</dt><dd>JavaScript, C++, Python, SQL</dd></div>
-      <div><dt>Frontend</dt><dd>React, React Router, HTML, CSS, Vite</dd></div>
-      <div><dt>Backend</dt><dd>Node.js, Express, Django, REST APIs</dd></div>
-      <div><dt>Databases</dt><dd>MongoDB, PostgreSQL, Redis</dd></div>
-      <div><dt>DevOps</dt><dd>Docker, Nginx, GitHub Actions, Jenkins, OCI</dd></div>
+      <div><dt>Languages</dt><dd>C++, Java, JavaScript, Python, SQL</dd></div>
+      <div><dt>Frontend</dt><dd>React, Redux, Axios, React Router, HTML, CSS, Vite</dd></div>
+      <div><dt>Backend</dt><dd>Node.js, Express, Socket.IO, Django, REST APIs</dd></div>
+      <div><dt>Databases</dt><dd>MongoDB, MySQL, PostgreSQL, Redis</dd></div>
+      <div><dt>Cloud &amp; DevOps</dt><dd>Docker, Linux, Git, GitHub Actions, Jenkins, Nginx, Oracle Cloud Infrastructure</dd></div>
+      <div><dt>Tools</dt><dd>Postman, GitHub, ChatGPT, Claude, Gemini</dd></div>
+      <div><dt>Team skills</dt><dd>Problem-solving, teamwork, leadership, time management, adaptability</dd></div>
     </dl>
+  </section>
+  <section id="certificates" class="wrap section" aria-labelledby="cert-title">
+    <div class="section-line">
+      <h2 id="cert-title">Certificates<svg class="rays" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 16 7 3m5 18L25 8m-7 21 15-3" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/></svg></h2>
+      <div class="filters" role="group" aria-label="Filter certificates by issuer">
+        <button type="button" aria-pressed="true">All</button>
+        <button type="button" aria-pressed="false">Oracle</button>
+        <button type="button" aria-pressed="false">Meta</button>
+        <button type="button" aria-pressed="false">CipherSchools</button>
+      </div>
+    </div>
+    <div class="credentials">
+      <a class="credential" data-cert="oci-devops" data-issuer="Oracle" href="assets/certificates/oci-devops.webp" aria-haspopup="dialog">
+        <span class="cert-paper"><img loading="lazy" src="assets/certificates/oci-devops.webp" alt=""></span>
+        <span class="cert-by">Oracle<span>Oct 2025</span></span>
+        <strong>OCI 2025 Certified DevOps Professional</strong><span class="more"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span>
+      </a>
+      <a class="credential" data-cert="oci-networking" data-issuer="Oracle" href="assets/certificates/oci-networking.webp" aria-haspopup="dialog">
+        <span class="cert-paper"><img loading="lazy" src="assets/certificates/oci-networking.webp" alt=""></span>
+        <span class="cert-by">Oracle<span>Oct 2025</span></span>
+        <strong>OCI 2025 Certified Networking Professional</strong><span class="more"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span>
+      </a>
+      <a class="credential" data-cert="oracle-aws" data-issuer="Oracle" href="assets/certificates/oracle-aws.webp" aria-haspopup="dialog">
+        <span class="cert-paper"><img loading="lazy" src="assets/certificates/oracle-aws.webp" alt=""></span>
+        <span class="cert-by">Oracle<span>Dec 2025</span></span>
+        <strong>Oracle Database@AWS Certified Architect Professional</strong><span class="more"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span>
+      </a>
+      <a class="credential" data-cert="meta-frontend" data-issuer="Meta" href="assets/certificates/meta-frontend.webp" aria-haspopup="dialog">
+        <span class="cert-paper"><img loading="lazy" src="assets/certificates/meta-frontend.webp" alt=""></span>
+        <span class="cert-by">Meta<span>Jan 2024</span></span>
+        <strong>Introduction to Front-End Development</strong><span class="more"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span>
+      </a>
+      <a class="credential" data-cert="meta-backend" data-issuer="Meta" href="assets/certificates/meta-backend.webp" aria-haspopup="dialog">
+        <span class="cert-paper"><img loading="lazy" src="assets/certificates/meta-backend.webp" alt=""></span>
+        <span class="cert-by">Meta<span>Jan 2024</span></span>
+        <strong>Introduction to Back-End Development</strong><span class="more"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span>
+      </a>
+      <a class="credential" data-cert="cipher" data-issuer="CipherSchools" href="assets/certificates/cipher.webp" aria-haspopup="dialog">
+        <span class="cert-paper"><img loading="lazy" src="assets/certificates/cipher.webp" alt=""></span>
+        <span class="cert-by">CipherSchools<span>Jul 2025</span></span>
+        <strong>Data Structures &amp; Algorithms with C++</strong><span class="more"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span>
+      </a>
+    </div>
+    <div class="filter-status" role="status"></div>
   </section>
   <section id="contact" class="contact" aria-labelledby="contact-title">
     <div class="wrap contact-inner">
@@ -118,11 +205,24 @@
     </div>
   </section>
 </main>
-<footer class="wrap"><p>© 2026 Kundan Kumar</p><div><a href="https://github.com/kkundantech" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/kundan333/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="#home">Back to top</a></div></footer>
+<footer class="wrap"><p>© 2026 Kundan Kumar</p><div><a href="https://github.com/kkundantech" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/kundan-chaubey/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="#home">Back to top</a></div></footer>
 <dialog aria-labelledby="project-title" id="project-modal">
   <div class="modal-inner">
     <div class="modal-head"><h2 id="project-title"></h2><button type="button" aria-label="Close project" class="close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
     <div id="details"></div>
+  </div>
+</dialog>
+<dialog id="certificate-modal" aria-labelledby="certificate-title">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <h2 id="certificate-title"></h2>
+      <button type="button" aria-label="Close certificate" class="close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <figure><img alt=""></figure>
+    <div class="cert-controls">
+      <div class="cert-paging"><button type="button" class="previous">Previous</button><span aria-live="polite"></span><button type="button" class="next">Next</button></div>
+      <a class="button dark" target="_blank" rel="noopener noreferrer">Full size</a>
+    </div>
   </div>
 </dialog>
 </body>

@@ -80,6 +80,12 @@ const projectData = {
     note:'The résumé parser treats terms like “JS” and “JavaScript” as the same skill. Required skills account for up to 50 points. Education, experience, preferred skills and relevant projects or certifications make up the other 50.',
     start:setupSkills
   },
+  prep: {
+    name:'PrepNexus',repo:'DSANexus',file:'dashboard/src/components/array/SearchVisualizers.jsx',branch:'main',
+    intro:'A binary search skips half the possibilities at each step. I built PrepNexus to make that decision visible, from the first comparison to the final answer.',
+    note:'The full project covers 20+ topics, from arrays to graphs. I used Monaco Editor for C++17 practice and integrated Gemini to explain execution and complexity.',
+    start:setupSearch
+  },
   code: {
     name:'CodeDrop',repo:'CODEDROP',file:'api/src/routes/snippets.js',branch:'main',
     intro:'Paste code, get a short link and share it. I built the service with an Express API, PostgreSQL and Redis, then used Docker Compose to run them behind Nginx.',
@@ -191,3 +197,91 @@ function setupCache(demo) {
     result.textContent = count() + ' · The cached copy expired.'
   })
 }
+
+function setupSearch(demo) {
+  const values = [2, 5, 8, 12, 14, 19, 25]
+  demo.innerHTML = `
+    <div class="demo-head"><h3>Try binary search</h3>
+      <label>Find <select aria-label="Target value">${values.map(x=>`<option ${x===19?'selected':''}>${x}</option>`).join('')}</select></label>
+    </div>
+    <div class="sequence">${values.map(x=>`<span>${x}</span>`).join('')}</div>
+    <p class="demo-result" role="status"></p>
+    <div class="demo-controls"><button class="run" type="button">Next step</button><button type="button" class="restart">Reset</button></div>`
+  const target = find('select',demo)
+  const msg = find('[role=status]',demo)
+  const run = find('.run',demo)
+  const bars = all('.sequence span',demo)
+  let lo,hi,step
+  function reset() {
+    lo=0; hi=values.length-1; step=0
+    run.disabled=false
+    bars.forEach(b=>b.className='')
+    msg.textContent='Start with the middle of this sorted array.'
+  }
+  function search() {
+    const x=Number(target.value)
+    const mid=Math.floor((lo+hi)/2)
+    const value=values[mid]
+    step++
+    bars.forEach(b=>b.classList.remove('current'))
+    if(value===x) {
+      run.disabled=true
+      bars[mid].classList.add('found')
+      msg.textContent=`Found ${x} at index ${mid} after ${step} ${step===1?'comparison':'comparisons'}.`
+      return
+    }
+    if(value<x) lo=mid+1
+    else hi=mid-1
+    bars.forEach((b,i)=>b.classList.toggle('out',i<lo||i>hi))
+    bars[mid].classList.add('current')
+    msg.textContent=`${value} is ${value<x?'smaller':'larger'} than ${x}. Keep the ${value<x?'right':'left'} half.`
+  }
+  run.addEventListener('click',search)
+  target.addEventListener('change',reset)
+  find('.restart',demo).addEventListener('click',reset)
+  reset()
+}
+
+const credentials = all('.credential')
+const certModal = find('#certificate-modal')
+let visibleCerts = credentials, certPosition = 0
+function showCertificate(position) {
+  certPosition = (position+visibleCerts.length)%visibleCerts.length
+  const selected = visibleCerts[certPosition]
+  const title = find('strong',selected).textContent
+  find('h2',certModal).textContent=title
+  const image = find('img',certModal)
+  image.src=selected.href
+  image.alt=title + ' issued to Kundan Kumar by ' + selected.dataset.issuer
+  find('.cert-controls a',certModal).href=selected.href
+  find('.cert-paging span',certModal).textContent=(certPosition+1)+' / '+visibleCerts.length
+  find('.cert-paging',certModal).hidden=visibleCerts.length===1
+  if(!certModal.open) certModal.showModal()
+  certModal.scrollTop=0
+}
+all('[data-cert]').forEach(link=>link.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  e.preventDefault()
+  visibleCerts=link.classList.contains('training-certificate') ? credentials : credentials.filter(c=>!c.hidden)
+  showCertificate(visibleCerts.findIndex(item=>item.dataset.cert===link.dataset.cert))
+}))
+find('.previous',certModal).addEventListener('click',()=>showCertificate(certPosition-1))
+find('.next',certModal).addEventListener('click',()=>showCertificate(certPosition+1))
+find('.close',certModal).addEventListener('click',()=>certModal.close())
+certModal.addEventListener('click',e=>{if(e.target===certModal)certModal.close()})
+certModal.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')showCertificate(certPosition+1)
+  if(e.key==='ArrowLeft')showCertificate(certPosition-1)
+})
+const filters = all('.filters button')
+filters.forEach(button=>button.addEventListener('click',()=>{
+  const issuer = button.textContent
+  filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+  credentials.forEach(c=>{
+    c.hidden=issuer!=='All' && issuer!==c.dataset.issuer
+    if(!c.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      c.animate([{opacity:.2,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:300})
+  })
+  const shown=credentials.filter(c=>!c.hidden).length
+  find('.filter-status').textContent=`Showing ${shown} ${shown===1?'certificate':'certificates'}`
+}))

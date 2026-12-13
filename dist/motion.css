@@ -1,0 +1,162 @@
+[hidden]{display:none!important}
+nav{gap:clamp(1.25rem,2.5vw,2.5rem)}
+.progress{height:2px;position:absolute;inset:auto 0 -1px;transform-origin:left;transform:scaleX(0);background:var(--blue);pointer-events:none}
+.about .photo img{aspect-ratio:1136/1384;object-fit:contain;filter:none}
+.about .photo{max-width:22.7rem}
+.about-copy p:nth-of-type(2){color:var(--ink)}
+.milestones{display:flex;align-items:flex-start;gap:clamp(1.25rem,3.4vw,3.5rem);margin-top:1.85rem}
+.milestones a{font-size:.97rem;letter-spacing:-.025em;font-weight:400;color:var(--text)}
+.milestones strong{display:block;font:700 2.3rem/1.12 var(--head);letter-spacing:-.065em;color:var(--blue)}
+.milestones a:hover{color:var(--blue)}
+.study{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;margin-top:4.8rem;border-top:1px solid var(--line);padding-top:3.5rem}
+.study h3{margin:0 0 1.5rem;font-size:1.85rem}
+.period,.cert-by{font:400 .875rem/1.5 Mono,monospace;color:#515664}
+.study h4{font-size:1.2rem;margin:.44rem 0;letter-spacing:-.036em}
+.study p,.study summary,.training-certificate{font-size:1.04rem;line-height:1.6;color:var(--text);letter-spacing:-.01em}
+.study summary,.training-certificate{display:inline-block;cursor:pointer;color:var(--blue);font-weight:700;margin-top:.8rem}
+.study summary::after{content:' +'}
+.study details[open] summary::after{content:' −'}
+.study summary:hover,.training-certificate:hover{text-decoration:underline}
+.study summary::-webkit-details-marker{display:none}
+.skill-section{align-items:center}
+.skills>div{grid-template-columns:26% 1fr}
+.orbit{position:relative;max-width:27rem;margin:.15rem auto 0;display:grid;justify-items:center}
+#globe{width:100%;aspect-ratio:1;position:relative;cursor:grab;touch-action:pan-y;isolation:isolate;user-select:none;outline-offset:0;border-radius:50%}
+#globe:active{cursor:grabbing}
+#globe canvas,.scene{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.technology{display:grid;place-items:center;width:60px;height:60px;border-radius:17px;background:#fff;box-shadow:0 4px 0 #c5d2ff,0 10px 19px #16368028;border:1px solid #d8e2ff;pointer-events:none!important}
+.technology svg{width:36px;height:36px}
+.orbit-controls{visibility:hidden;color:var(--text);font-size:.9rem;display:flex;gap:1rem;align-items:center}
+.loaded .orbit-controls{visibility:visible}
+.rotation{color:var(--blue);font-weight:bold;border:1px solid #d1d4e4;border-radius:2rem;min-width:4.6rem;padding:.37rem .7rem}
+.rotation:hover{background:var(--blue);color:white;border-color:var(--blue)}
+.credentials{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6rem 1.8rem}
+.filters{display:flex;align-items:center;gap:.32rem}
+.filters button{padding:.58rem .95rem;color:#535663;font-size:.965rem;font-weight:bold;border-radius:3rem;transition:background .2s,color .2s}
+.filters button:hover{background:#f1f2fa;color:var(--ink)}
+.filters button[aria-pressed=true]{background:#141518;color:white}
+.credential{position:relative;display:block}
+.cert-paper{display:grid;place-items:center;aspect-ratio:1.58;position:relative;isolation:isolate;background:#eff1f9;border-radius:1rem;overflow:hidden}
+.credential[data-issuer=Meta] .cert-paper{background:#e6f1ff}
+.credential[data-issuer=CipherSchools] .cert-paper{background:#fff0da}
+.credential img{width:64%;height:auto;max-height:88%;object-fit:contain;box-shadow:0 8px 22px #2a355c22,0 1px 3px #131d461c;border-radius:.08rem;transition:transform .25s}
+.credential:hover img{transform:scale(1.04)}
+.credential .more{position:absolute;right:0;bottom:.25rem}
+.credential:hover .more{background:var(--ink);color:white}
+.cert-by{display:flex;gap:1rem;align-items:center;margin:1.05rem 0 .45rem;letter-spacing:-.02em}
+.cert-by span{color:#5a5f6f}
+.cert-by span::before{content:'·';display:inline-block;margin-left:-.75rem;margin-right:.3rem}
+.credential strong{display:block;font:700 1.25rem/1.28 var(--head);padding-right:2.6rem;letter-spacing:-.045em}
+.filter-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#certificate-modal{width:min(94vw,57rem)}
+#certificate-modal h2{font-size:clamp(1.25rem,2.1vw,1.75rem);letter-spacing:-.045em}
+#certificate-modal figure{margin:1.3rem 0;display:flex;justify-content:center}
+#certificate-modal img{display:block;max-width:100%;width:auto;height:auto;max-height:60vh;max-height:60dvh;box-shadow:0 3px 12px #18203c16;object-fit:contain}
+.cert-controls,.cert-paging{display:flex;align-items:center;justify-content:space-between;gap:.85rem}
+.cert-controls .button{min-height:2.5rem;font-size:.95rem;padding:.76rem 1.12rem}
+.cert-paging button{color:var(--blue);padding-block:.54rem;font-weight:700}
+.cert-paging span{font:400 .9rem Mono,monospace;white-space:nowrap}
+.demo.prep{background:#f3edff}
+.art.prep{background:#ede4ff}
+.art.prep img{width:71%}
+.sequence{display:flex;gap:clamp(.25rem,1vw,.6rem);margin-top:1.2rem}
+.sequence span{flex:1;display:grid;place-items:center;aspect-ratio:1.13;min-height:2.1rem;border:1px solid #cbbde7;background:white;border-radius:.46rem;font-weight:700;transition:opacity .28s,background .28s,transform .28s}
+.sequence .out{opacity:.42}
+.sequence .current,.sequence .found{opacity:1;color:white;background:#6531cf;transform:translateY(-4px)}
+.sequence .found{background:#13754b}
+.art,.cert-paper{transition:transform .24s ease-out}
+.art::after,.cert-paper::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--glow-x,50%) var(--glow-y,30%),#fff6 0%,transparent 53%);opacity:0;transition:opacity .22s}
+.art{position:relative}
+@media (min-width:1001px){
+ .projects{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.15rem,1.8vw,1.75rem)}
+ .project h3{font-size:clamp(1.4rem,2.15vw,1.7rem)}
+ .project p{font-size:1.01rem}
+ .project .art{aspect-ratio:1.46}
+ .tags{font-size:.8rem}
+}
+@media(min-width:801px) and (max-width:1000px){
+ .projects{grid-template-columns:1fr 1fr;gap:2.5rem 1.8rem}
+ .project .art{aspect-ratio:1.95}
+ .project .art img{max-height:88%;object-fit:contain}
+ nav{gap:1rem;margin-right:0}
+ nav a{font-size:.91rem}
+ .skill-section{grid-template-columns:37% 59%}
+ .skills>div{grid-template-columns:30% 1fr}
+}
+@media(max-width:1000px){
+ .credentials{grid-template-columns:1fr 1fr}
+ .study{gap:2.5rem}
+ .filters button{font-size:.92rem;padding:.48rem .69rem}
+ .milestones{gap:1.65rem}
+}
+@media(max-width:800px){
+ nav{gap:0}
+ .section{scroll-margin-top:.5rem;overflow-anchor:none}
+ .about .photo{max-width:17rem}
+ .study{margin-top:2.3rem;padding-top:2.2rem;gap:2rem}
+ .study h3{font-size:1.65rem}
+ .study h4{font-size:1.08rem}
+ .study p,.study summary,.training-certificate{font-size:1rem}
+ .orbit{width:min(100%,23.6rem)}
+ #certificates .section-line{flex-direction:column;align-items:flex-start;gap:1rem}
+ .credentials{gap:1.8rem 1.2rem}
+ .credential strong{font-size:1.1rem}
+ .cert-by{font-size:.82rem}
+ .skills>div{grid-template-columns:minmax(6rem,28%) 1fr}
+}
+@media(max-width:580px){
+ .actions .email-icon{display:none}
+ .study,.credentials{grid-template-columns:1fr}
+ .study h3{margin-bottom:.85rem}
+ .study{gap:2.25rem}
+ .cert-controls,.cert-paging{gap:.65rem}
+ .cert-paging,.cert-controls .button{font-size:.9rem}
+ .cert-paging span{font-size:.82rem}
+ .cert-controls .button{padding:.6rem .83rem;min-height:2.38rem}
+ .filters{width:100%;gap:.22rem;flex-wrap:wrap}
+ .filters button{padding:.45rem .68rem;font-size:.9rem}
+ .milestones{justify-content:space-between;gap:.5rem}
+ .milestones a{font-size:.86rem}
+ .milestones strong{font-size:1.94rem}
+ .credential strong{font-size:1.22rem}
+ .skill-section h2{margin-bottom:.85rem}
+ .skills>div{grid-template-columns:6.35rem 1fr}
+}
+@media (max-width:400px){
+ .filters button{padding:.43rem .5rem;font-size:.86rem}
+ .cert-controls{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:no-preference){
+ .intro>*{animation:intro-in .65s cubic-bezier(.2,.7,.2,1) backwards}
+ .intro h1{animation-delay:.08s}
+ .intro .role{animation-delay:.17s}
+ .intro .lede{animation-delay:.26s}
+ .intro .actions{animation-delay:.33s}
+ .intro h1 svg{animation:draw-line .7s .42s both ease-in-out}
+ .hero-art{animation:illustration-in .85s ease-out both}
+ .availability span{animation:pulse 2s 2 ease-out}
+ .sparkles{animation:sparkle 3s ease-in-out infinite}
+ .rays{animation:sparkle 3.4s ease-in-out infinite}
+ .contact .plane path:first-child{animation:trail 2s linear infinite}
+ .contact .plane{animation:glide 5s ease-in-out infinite}
+ .project:hover .art::after,.credential:hover .cert-paper::after{opacity:1}
+ .more .icon{transition:transform .3s}
+ .project:hover .more .icon,.credential:hover .more .icon{transform:rotate(90deg)}
+ .milestones strong{transition:transform .28s}
+ .milestones a:hover strong{transform:translateY(-3px)}
+ /* Adapted from Magic UI's Shimmer Button. */
+ .shimmer{--spread:90deg;--speed:3.2s;--shimmer-color:white;position:relative;isolation:isolate;overflow:hidden;box-shadow:inset 0 -6px 9px #ffffff21}
+ .shimmer .spark{position:absolute;inset:0;container-type:size;z-index:-2;overflow:visible}
+ .shimmer .spark i{height:100cqh;aspect-ratio:1;display:block;animation:shimmer-slide var(--speed) ease-in-out infinite alternate}
+ .shimmer .spark i::before{content:'';position:absolute;inset:-110%;background:conic-gradient(from 225deg,transparent 0,var(--shimmer-color) var(--spread),transparent var(--spread));animation:spin-around calc(var(--speed)*2) infinite linear}
+ .shimmer::after{position:absolute;content:'';inset:2px;border-radius:inherit;background:inherit;z-index:-1}
+}
+@keyframes shimmer-slide{from{transform:translateX(0)}to{transform:translateX(calc(100cqw - 100%))}}
+@keyframes spin-around{0%{transform:rotate(0)}15%,35%{transform:rotate(90deg)}65%,85%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}
+@keyframes intro-in{from{opacity:0;transform:translateY(16px)}}
+@keyframes draw-line{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes illustration-in{from{opacity:0;transform:translate(0,12px) scale(.98)}to{opacity:1;transform:translateY(1%)}}
+@keyframes pulse{50%{box-shadow:0 0 0 .45rem #e0f8eb}}
+@keyframes trail{to{stroke-dashoffset:-36}}
+@keyframes glide{50%{transform:translate(3%,-4%) rotate(2deg)}}
+@keyframes sparkle{0%,100%{scale:1}50%{scale:1.1;rotate:6deg}}
